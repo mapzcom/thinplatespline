@@ -3,24 +3,21 @@ from setuptools.extension import Extension
 
 setup(
     name = "tps",
-    version = "0.2",
+    version = "0.4",
     description='Thin plate spline transformation',
     author = "Oliver Tonnhofer",
     author_email = "olt@omniscale.de",
     license='MIT',
     packages=['tps', 'tps.test'],
+    package_data={'tps.test': ['*.json']},
     classifiers=[
         "Development Status :: 4 - Beta",
-        "License :: OSI Approved :: MIT",
         "Operating System :: OS Independent",
         "Programming Language :: C",
         "Programming Language :: C++",
-        "Programming Language :: Python :: 2.5",
-        "Programming Language :: Python :: 2.6",
-        "Programming Language :: Python :: 2.7",
+        "Programming Language :: Python :: 3.12",
         "Topic :: Scientific/Engineering",
     ],
-    test_suite = 'tps.test.test_suite',
     ext_modules=[
         Extension("tps._tps", ["tps/_tps.cpp", "tps/thinplatespline.cpp"], libraries=["stdc++"]),
     ],
